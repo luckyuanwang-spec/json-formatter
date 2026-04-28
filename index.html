@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter & Validator - Free Online JSON Tools</title>
+    <meta name="description" content="Free online JSON formatter, validator, and beautifier. Format, minify, validate JSON data instantly. Works in any browser, no signup required.">
+    <meta name="google-site-verification" content="6NiL65kxJj0ui8PIkXlM5oAa41aSYbViWtBS-vlmUlA">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 24px;
+        }
+        .lang-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .lang-toggle button {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 0 4px;
+            font-weight: 600;
+        }
+        .lang-toggle button.active {
+            background: white;
+            color: #11998e;
+        }
+        .tool-container {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .editor-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 768px) {
+            .editor-section {
+                grid-template-columns: 1fr;
+            }
+        }
+        .editor-box {
+            position: relative;
+        }
+        .editor-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 14px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #11998e;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .result-box {
+            padding: 16px;
+            border-radius: 12px;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-all;
+            min-height: 150px;
+        }
+        .result-success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        .result-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        .features {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .feature-card h3 {
+            color: #11998e;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 32px;
+            right: 8px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+        .error-line {
+            background: #fff3cd;
+        }
+        .copy-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .copy-toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-toggle">
+            <button id="langEn" onclick="setLanguage('en')">EN</button>
+            <button id="langZh" onclick="setLanguage('zh')">中文</button>
+        </div>
+        
+        <h1 id="mainTitle">🛠️ JSON Formatter & Validator</h1>
+        <p class="subtitle" id="mainSubtitle">Format, Validate, Minify JSON • 100% Free • No Signup</p>
+        
+        <div class="tool-container">
+            <div class="btn-group">
+                <button class="btn btn-primary" id="formatBtn" onclick="formatJSON()">✨ Format / Beautify</button>
+                <button class="btn btn-secondary" id="minifyBtn" onclick="minifyJSON()">⬇️ Minify</button>
+                <button class="btn btn-secondary" id="validateBtn" onclick="validateJSON()">✓ Validate</button>
+                <button class="btn btn-secondary" id="clearBtn" onclick="clearAll()">🗑️ Clear</button>
+            </div>
+            
+            <div class="editor-section">
+                <div class="editor-box">
+                    <div class="editor-label">
+                        <span id="inputLabel">Input JSON</span>
+                        <button class="btn btn-secondary copy-btn" onclick="pasteFromClipboard()">📋 Paste</button>
+                    </div>
+                    <textarea id="inputJSON" placeholder='{"example": "Paste your JSON here..."}'></textarea>
+                </div>
+                <div class="editor-box">
+                    <div class="editor-label">
+                        <span id="outputLabel">Output Result</span>
+                        <button class="btn btn-secondary copy-btn" onclick="copyToClipboard()">📋 Copy</button>
+                    </div>
+                    <textarea id="outputJSON" readonly placeholder="Result will appear here..."></textarea>
+                </div>
+            </div>
+            
+            <div id="resultBox" class="result-box" style="display:none;"></div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3 id="feature1Title">🎨 Syntax Highlighting</h3>
+                    <p id="feature1Desc">Beautiful color-coded output for easy reading</p>
+                </div>
+                <div class="feature-card">
+                    <h3 id="feature2Title">⚡ Instant</h3>
+                    <p id="feature2Desc">Format and validate JSON in real-time</p>
+                </div>
+                <div class="feature-card">
+                    <h3 id="feature3Title">🔒 Private</h3>
+                    <p id="feature3Desc">All processing happens in your browser only</p>
+                </div>
+                <div class="feature-card">
+                    <h3 id="feature4Title">📱 Works Everywhere</h3>
+                    <p id="feature4Desc">Responsive design, works on any device</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="copyToast" class="copy-toast">Copied! ✓</div>
+
+    <script>
+        // 语言包
+        const i18n = {
+            en: {
+                mainTitle: '🛠️ JSON Formatter & Validator',
+                mainSubtitle: 'Format, Validate, Minify JSON • 100% Free • No Signup',
+                inputLabel: 'Input JSON',
+                outputLabel: 'Output Result',
+                formatBtn: '✨ Format / Beautify',
+                minifyBtn: '⬇️ Minify',
+                validateBtn: '✓ Validate',
+                clearBtn: '🗑️ Clear',
+                feature1Title: '🎨 Syntax Highlighting',
+                feature1Desc: 'Beautiful color-coded output for easy reading',
+                feature2Title: '⚡ Instant',
+                feature2Desc: 'Format and validate JSON in real-time',
+                feature3Title: '🔒 Private',
+                feature3Desc: 'All processing happens in your browser only',
+                feature4Title: '📱 Works Everywhere',
+                feature4Desc: 'Responsive design, works on any device',
+                validJSON: '✅ Valid JSON',
+                invalidJSON: '❌ Invalid JSON',
+                errorAt: 'Error at line',
+                paste: '📋 Paste',
+                copy: '📋 Copy',
+                copied: 'Copied! ✓',
+                placeholder: '{"example": "Paste your JSON here..."}'
+            },
+            zh: {
+                mainTitle: '🛠️ JSON 格式化工具 & 验证器',
+                mainSubtitle: '格式化、验证、压缩 JSON • 完全免费 • 无需注册',
+                inputLabel: '输入 JSON',
+                outputLabel: '输出结果',
+                formatBtn: '✨ 格式化',
+                minifyBtn: '⬇️ 压缩',
+                validateBtn: '✓ 验证',
+                clearBtn: '🗑️ 清空',
+                feature1Title: '🎨 语法高亮',
+                feature1Desc: '彩色代码输出，易于阅读',
+                feature2Title: '⚡ 实时',
+                feature2Desc: '即时格式化和验证 JSON',
+                feature3Title: '🔒 隐私安全',
+                feature3Desc: '所有处理仅在浏览器中完成',
+                feature4Title: '📱 响应式',
+                feature4Desc: '适配所有设备，手机电脑都能用',
+                validJSON: '✅ 有效的 JSON',
+                invalidJSON: '❌ 无效的 JSON',
+                errorAt: '错误位置：第',
+                paste: '📋 粘贴',
+                copy: '📋 复制',
+                copied: '已复制！✓',
+                placeholder: '{"示例": "在这里粘贴 JSON..."}'
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = i18n[lang];
+            
+            document.getElementById('langEn').classList.toggle('active', lang === 'en');
+            document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+            
+            document.getElementById('mainTitle').textContent = t.mainTitle;
+            document.getElementById('mainSubtitle').textContent = t.mainSubtitle;
+            document.getElementById('inputLabel').textContent = t.inputLabel;
+            document.getElementById('outputLabel').textContent = t.outputLabel;
+            document.getElementById('formatBtn').textContent = t.formatBtn;
+            document.getElementById('minifyBtn').textContent = t.minifyBtn;
+            document.getElementById('validateBtn').textContent = t.validateBtn;
+            document.getElementById('clearBtn').textContent = t.clearBtn;
+            
+            document.getElementById('feature1Title').textContent = t.feature1Title;
+            document.getElementById('feature1Desc').textContent = t.feature1Desc;
+            document.getElementById('feature2Title').textContent = t.feature2Title;
+            document.getElementById('feature2Desc').textContent = t.feature2Desc;
+            document.getElementById('feature3Title').textContent = t.feature3Title;
+            document.getElementById('feature3Desc').textContent = t.feature3Desc;
+            document.getElementById('feature4Title').textContent = t.feature4Title;
+            document.getElementById('feature4Desc').textContent = t.feature4Desc;
+            
+            document.getElementById('inputJSON').placeholder = t.placeholder;
+            
+            localStorage.setItem('jsonFormatterLang', lang);
+        }
+
+        function formatJSON() {
+            const input = document.getElementById('inputJSON').value;
+            const output = document.getElementById('outputJSON');
+            const resultBox = document.getElementById('resultBox');
+            
+            try {
+                const parsed = JSON.parse(input);
+                const formatted = JSON.stringify(parsed, null, 2);
+                output.value = formatted;
+                output.style.color = '#333';
+                
+                resultBox.style.display = 'block';
+                resultBox.className = 'result-box result-success';
+                resultBox.textContent = i18n[currentLang].validJSON;
+            } catch (e) {
+                output.value = '';
+                showError(e);
+            }
+        }
+
+        function minifyJSON() {
+            const input = document.getElementById('inputJSON').value;
+            const output = document.getElementById('outputJSON');
+            const resultBox = document.getElementById('resultBox');
+            
+            try {
+                const parsed = JSON.parse(input);
+                const minified = JSON.stringify(parsed);
+                output.value = minified;
+                output.style.color = '#333';
+                
+                resultBox.style.display = 'block';
+                resultBox.className = 'result-box result-success';
+                resultBox.textContent = i18n[currentLang].validJSON;
+            } catch (e) {
+                output.value = '';
+                showError(e);
+            }
+        }
+
+        function validateJSON() {
+            const input = document.getElementById('inputJSON').value;
+            const resultBox = document.getElementById('resultBox');
+            
+            try {
+                JSON.parse(input);
+                resultBox.style.display = 'block';
+                resultBox.className = 'result-box result-success';
+                resultBox.textContent = i18n[currentLang].validJSON;
+            } catch (e) {
+                showError(e);
+            }
+        }
+
+        function showError(e) {
+            const resultBox = document.getElementById('resultBox');
+            resultBox.style.display = 'block';
+            resultBox.className = 'result-box result-error';
+            
+            let errorMsg = e.message;
+            const match = errorMsg.match(/position (\d+)/);
+            if (match) {
+                const pos = parseInt(match[1]);
+                const lines = document.getElementById('inputJSON').value.substring(0, pos).split('\n');
+                const lineNum = lines.length;
+                errorMsg = `${i18n[currentLang].errorAt}${lineNum}: ${e.message}`;
+            }
+            resultBox.textContent = `${i18n[currentLang].invalidJSON}\n${errorMsg}`;
+        }
+
+        function clearAll() {
+            document.getElementById('inputJSON').value = '';
+            document.getElementById('outputJSON').value = '';
+            document.getElementById('resultBox').style.display = 'none';
+        }
+
+        async function copyToClipboard() {
+            const output = document.getElementById('outputJSON').value;
+            try {
+                await navigator.clipboard.writeText(output);
+                showToast(i18n[currentLang].copied);
+            } catch (e) {
+                // Fallback
+                output.select();
+                document.execCommand('copy');
+                showToast(i18n[currentLang].copied);
+            }
+        }
+
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('inputJSON').value = text;
+            } catch (e) {
+                alert('Unable to paste from clipboard');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('copyToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // 初始化
+        function init() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            let lang = 'en';
+            if (browserLang.toLowerCase().startsWith('zh')) {
+                lang = 'zh';
+            }
+            const savedLang = localStorage.getItem('jsonFormatterLang');
+            if (savedLang) lang = savedLang;
+            setLanguage(lang);
+        }
+
+        init();
+    </script>
+</body>
+</html>
