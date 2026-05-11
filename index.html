@@ -187,6 +187,47 @@
         .copy-toast.show {
             opacity: 1;
         }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 24px;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        
+        .faq-section h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 16px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 16px;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: #11998e;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .faq-answer {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
@@ -244,6 +285,45 @@
                     <p id="feature4Desc">Responsive design, works on any device</p>
                 </div>
             </div>
+            
+            <div class="faq-section">
+                <h2 id="faqTitle">❓ Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" id="faq1Q">What is JSON?</div>
+                    <div class="faq-answer" id="faq1A">JSON (JavaScript Object Notation) is a lightweight data format used to store and exchange data. It's easy for humans to read and write, and easy for machines to parse and generate.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" id="faq2Q">What does "Format/Beautify" do?</div>
+                    <div class="faq-answer" id="faq2A">Formatting takes your JSON and adds proper indentation and line breaks, making it readable and easy to debug. Minified JSON is compressed into a single line, ideal for production use.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" id="faq3Q">What is JSON validation?</div>
+                    <div class="faq-answer" id="faq3A">Validation checks if your JSON is syntactically correct. If there's an error, we'll tell you exactly where the problem is (line number and error message) so you can fix it quickly.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" id="faq4Q">Is my data secure?</div>
+                    <div class="faq-answer" id="faq4A">Yes! All processing happens entirely in your browser. Your JSON data is never sent to any server - it stays on your device. Perfect for working with sensitive data.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" id="faq5Q">What is the difference between Format and Minify?</div>
+                    <div class="faq-answer" id="faq5A">Format (beautify) expands JSON with indentation for readability - great for development. Minify compresses JSON to a single line to reduce file size - ideal for production.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" id="faq6Q">Can I copy the formatted output?</div>
+                    <div class="faq-answer" id="faq6A">Yes! Click the "Copy" button to copy the output to your clipboard. You can then paste it anywhere you need.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" id="faq7Q">What is the maximum JSON size?</div>
+                    <div class="faq-answer" id="faq7A">There's no strict limit, but very large files may slow down your browser. For best performance, we recommend JSON under 10MB.</div>
+                </div>
+            </div>
         </div>
     </div>
     
@@ -275,7 +355,22 @@
                 paste: '📋 Paste',
                 copy: '📋 Copy',
                 copied: 'Copied! ✓',
-                placeholder: '{"example": "Paste your JSON here..."}'
+                placeholder: '{"example": "Paste your JSON here..."}',
+                faqTitle: '❓ Frequently Asked Questions',
+                faq1Q: 'What is JSON?',
+                faq1A: 'JSON (JavaScript Object Notation) is a lightweight data format used to store and exchange data. It\'s easy for humans to read and write, and easy for machines to parse and generate.',
+                faq2Q: 'What does "Format/Beautify" do?',
+                faq2A: 'Formatting takes your JSON and adds proper indentation and line breaks, making it readable and easy to debug. Minified JSON is compressed into a single line, ideal for production use.',
+                faq3Q: 'What is JSON validation?',
+                faq3A: 'Validation checks if your JSON is syntactically correct. If there\'s an error, we\'ll tell you exactly where the problem is (line number and error message) so you can fix it quickly.',
+                faq4Q: 'Is my data secure?',
+                faq4A: 'Yes! All processing happens entirely in your browser. Your JSON data is never sent to any server - it stays on your device. Perfect for working with sensitive data.',
+                faq5Q: 'What is the difference between Format and Minify?',
+                faq5A: 'Format (beautify) expands JSON with indentation for readability - great for development. Minify compresses JSON to a single line to reduce file size - ideal for production.',
+                faq6Q: 'Can I copy the formatted output?',
+                faq6A: 'Yes! Click the "Copy" button to copy the output to your clipboard. You can then paste it anywhere you need.',
+                faq7Q: 'What is the maximum JSON size?',
+                faq7A: 'There\'s no strict limit, but very large files may slow down your browser. For best performance, we recommend JSON under 10MB.'
             },
             zh: {
                 mainTitle: '🛠️ JSON 格式化工具 & 验证器',
@@ -300,7 +395,22 @@
                 paste: '📋 粘贴',
                 copy: '📋 复制',
                 copied: '已复制！✓',
-                placeholder: '{"示例": "在这里粘贴 JSON..."}'
+                placeholder: '{"示例": "在这里粘贴 JSON..."}',
+                faqTitle: '❓ 常见问题',
+                faq1Q: '什么是 JSON？',
+                faq1A: 'JSON（JavaScript Object Notation）是一种轻量级数据格式，用于存储和交换数据。它易于人类阅读和编写，也易于机器解析和生成。',
+                faq2Q: '格式化/美化是什么？',
+                faq2A: '格式化将JSON添加适当的缩进和换行，使其易于阅读和调试。压缩后的JSON会变成一行，适合生产环境使用。',
+                faq3Q: '什么是 JSON 验证？',
+                faq3A: '验证检查您的JSON在语法上是否正确。如果有错误，我们会告诉您问题出在哪一行以及错误信息，方便快速修复。',
+                faq4Q: '我的数据安全吗？',
+                faq4A: '安全！所有处理都在您的浏览器中完成。您的JSON数据永远不会发送到任何服务器，始终保留在您的设备上。',
+                faq5Q: '格式化和压缩有什么区别？',
+                faq5A: '格式化（美化）展开JSON添加缩进以提高可读性 - 适合开发。压缩将JSON压缩成一行以减小文件大小 - 适合生产环境。',
+                faq6Q: '如何复制格式化后的输出？',
+                faq6A: '点击"复制"按钮即可将输出复制到剪贴板，然后可以粘贴到任何需要的地方。',
+                faq7Q: 'JSON大小有限制吗？',
+                faq7A: '没有严格限制，但非常大的文件可能会使浏览器变慢。为获得最佳性能，建议使用10MB以下的JSON。'
             }
         };
 
@@ -332,6 +442,23 @@
             document.getElementById('feature4Desc').textContent = t.feature4Desc;
             
             document.getElementById('inputJSON').placeholder = t.placeholder;
+            
+            // Update FAQ
+            document.getElementById('faqTitle').textContent = t.faqTitle;
+            document.getElementById('faq1Q').textContent = t.faq1Q;
+            document.getElementById('faq1A').textContent = t.faq1A;
+            document.getElementById('faq2Q').textContent = t.faq2Q;
+            document.getElementById('faq2A').textContent = t.faq2A;
+            document.getElementById('faq3Q').textContent = t.faq3Q;
+            document.getElementById('faq3A').textContent = t.faq3A;
+            document.getElementById('faq4Q').textContent = t.faq4Q;
+            document.getElementById('faq4A').textContent = t.faq4A;
+            document.getElementById('faq5Q').textContent = t.faq5Q;
+            document.getElementById('faq5A').textContent = t.faq5A;
+            document.getElementById('faq6Q').textContent = t.faq6Q;
+            document.getElementById('faq6A').textContent = t.faq6A;
+            document.getElementById('faq7Q').textContent = t.faq7Q;
+            document.getElementById('faq7A').textContent = t.faq7A;
             
             localStorage.setItem('jsonFormatterLang', lang);
         }
